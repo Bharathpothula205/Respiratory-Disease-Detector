@@ -1,0 +1,188 @@
+🫁 Lung Disease Classification using Hybrid CNN (DenseNet + ResNet)
+
+This project leverages a hybrid deep learning model combining DenseNet121 and ResNet50 architectures to classify chest X-ray images into multiple lung disease categories.
+It uses transfer learning, data augmentation, and model fusion to achieve high accuracy and generalization.
+
+📌 Table of Contents
+
+Overview
+
+Dataset
+
+Model Architecture
+
+Features
+
+Setup & Installation
+
+Training
+
+Evaluation
+
+Prediction on Custom Image
+
+Results & Metrics
+
+Visualizations
+
+Future Improvements
+
+Author
+
+🧠 Overview
+
+This project classifies X-ray images of lungs into 4–5 categories of diseases (e.g., COVID-19, Pneumonia, Tuberculosis, Normal, etc.).
+The hybrid model fuses the feature extraction power of DenseNet121 and ResNet50 — both pretrained on ImageNet — and combines them through concatenation layers, followed by fully connected dense layers for final classification.
+
+📂 Dataset
+
+Source: Lung Disease Dataset (4 Types) – Kaggle
+
+Downloaded using: kagglehub
+
+Structure:
+
+Lung Disease Dataset/
+├── train/
+│   ├── Normal/
+│   ├── Pneumonia/
+│   ├── Tuberculosis/
+│   └── COVID/
+├── val/
+└── test/
+
+
+Each folder contains labeled X-ray images for training, validation, and testing.
+
+🧩 Model Architecture
+
+Hybrid Model:
+
+Input: (128 × 128 × 3) RGB image
+
+Backbone 1: DenseNet121 (pretrained on ImageNet)
+
+Backbone 2: ResNet50 (pretrained on ImageNet)
+
+Global Average Pooling applied on both
+
+Concatenation of feature outputs
+
+Fully Connected Layers:
+
+Dense(512, ReLU)
+
+Dropout(0.5)
+
+Dense(256, ReLU)
+
+Output: Dense(5, Softmax)
+
+🌟 Features
+
+✅ Hybrid CNN combining DenseNet and ResNet
+✅ Transfer Learning (ImageNet weights)
+✅ Strong Data Augmentation
+✅ Early Stopping to prevent overfitting
+✅ Training/Validation Accuracy & Loss visualization
+✅ Confusion Matrix, ROC Curves, and Classification Report
+✅ Custom Image Prediction Support
+
+⚙️ Setup & Installation
+
+Clone the repository:
+
+git clone https://github.com/<your-username>/lung-disease-hybrid-cnn.git
+cd lung-disease-hybrid-cnn
+
+
+Install dependencies:
+
+pip install tensorflow matplotlib seaborn scikit-learn kagglehub pandas
+
+
+(Optional) Download dataset using KaggleHub:
+
+import kagglehub
+path = kagglehub.dataset_download("omkarmanohardalvi/lungs-disease-dataset-4-types")
+print("Dataset downloaded to:", path)
+
+🏋️ Training
+
+Train the model using the provided script:
+
+history = model.fit(
+    train_data,
+    validation_data=val_data,
+    epochs=40,
+    callbacks=[early_stopping]
+)
+
+
+The model automatically saves as:
+
+hybrid_model.keras
+
+📈 Evaluation
+
+Evaluate model performance on the test set:
+
+loss, accuracy = model.evaluate(test_data)
+print(f"Test Loss: {loss:.4f}")
+print(f"Test Accuracy: {accuracy:.4f}")
+
+🧪 Prediction on Custom Image
+
+To test on a new image:
+
+from tensorflow.keras.preprocessing import image
+img_path = '/content/test_image.webp'
+img = image.load_img(img_path, target_size=(128, 128))
+img_array = np.expand_dims(image.img_to_array(img)/255.0, axis=0)
+pred = model.predict(img_array)
+predicted_label = class_labels[np.argmax(pred)]
+print("Predicted Class:", predicted_label)
+
+📊 Results & Metrics
+
+Validation Accuracy: ~90%+ (varies by dataset split)
+
+Loss Function: categorical_crossentropy
+
+Optimizer: Adam (lr=0.0001)
+
+Metrics generated:
+
+Confusion Matrix
+
+Classification Report (Precision, Recall, F1-score)
+
+ROC-AUC curves for each class
+
+All results are saved as:
+
+confusion_matrix.csv
+classification_report.txt
+
+📉 Visualizations
+
+📍 Training vs Validation Accuracy
+📍 Training vs Validation Loss
+📍 Confusion Matrix
+📍 ROC Curves per Class
+
+These graphs help interpret model performance and class-wise behavior.
+
+🚀 Future Improvements
+
+🔹 Add Grad-CAM visualizations for interpretability
+🔹 Experiment with EfficientNet and ViT hybrids
+🔹 Integrate a Streamlit or Flask web app for live predictions
+🔹 Hyperparameter tuning using Optuna or KerasTuner
+
+👨‍💻 Author
+
+Bharath
+🌐 Full-Stack & AI Developer | REVA University
+📫 LinkedIn
+ | GitHub
